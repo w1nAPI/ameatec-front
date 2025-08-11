@@ -13,35 +13,32 @@ import { cn } from "@/lib/utils";
 import { CatalogDropdown } from "../CatalogDropdown/CatalogDropdown";
 
 import { catalogItems } from "@/data/dataCatalogItem";
+import { brandItems } from "@/data/dataCatalogBrand";
+
+import styles from "./MainMenu.module.css";  
 
 export default function MainMenu() {
   return (
-    <NavigationMenu className="z-50 bg-[#1D74BF] text-white rounded-lg p-2">
+    <NavigationMenu className={styles.navigationMenu}>
       <NavigationMenuList>
         <CatalogDropdown title="Каталог" items={catalogItems} />
 
-        <CatalogDropdown title="Бренды" items={catalogItems} />
+        <CatalogDropdown title="Бренды" items={brandItems} />
+
         <NavigationMenuItem>
           <Link href="/about" passHref legacyBehavior>
             <NavigationMenuLink
-              className={cn(
-                navigationMenuTriggerStyle(),
-                "text-white hover:bg-[#155a94] rounded-md"
-              )}
+              className={cn(navigationMenuTriggerStyle(), styles.menuLink)}
             >
               О нас
             </NavigationMenuLink>
           </Link>
         </NavigationMenuItem>
 
-
         <NavigationMenuItem>
           <Link href="/partners" passHref legacyBehavior>
             <NavigationMenuLink
-              className={cn(
-                navigationMenuTriggerStyle(),
-                "text-white hover:bg-[#155a94] rounded-md"
-              )}
+              className={cn(navigationMenuTriggerStyle(), styles.menuLink)}
             >
               Партнеры
             </NavigationMenuLink>
@@ -51,10 +48,7 @@ export default function MainMenu() {
         <NavigationMenuItem>
           <Link href="/blog" passHref legacyBehavior>
             <NavigationMenuLink
-              className={cn(
-                navigationMenuTriggerStyle(),
-                "text-white hover:bg-[#155a94] rounded-md"
-              )}
+              className={cn(navigationMenuTriggerStyle(), styles.menuLink)}
             >
               Блог
             </NavigationMenuLink>
