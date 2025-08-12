@@ -8,8 +8,9 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
-import { CatalogDropdownProps } from "@/types/сatalogDropdownProps";
+ 
 import styles from "./CatalogDropdown.module.css";
+import { CatalogDropdownProps } from '@/types/сatalogDropdownProps';
 
 export function CatalogDropdown({ title, items }: CatalogDropdownProps) {
   return (

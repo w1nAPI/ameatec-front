@@ -1,6 +1,6 @@
-import { CatalogItem } from './catalogItems';
+import { CatalogItem } from "./СatalogItems";
 
-export interface CatalogDropdownProps  {
+export interface CatalogDropdownProps {
   title: string;
   items: CatalogItem[];
 }

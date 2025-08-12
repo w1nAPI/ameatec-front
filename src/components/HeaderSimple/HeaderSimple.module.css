@@ -2,31 +2,145 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 5px;
-  border-bottom: 1px solid;
+  padding: 5px 10px;
+  border-bottom: 1px solid #ccc;
 }
 
-.logo img {
-  height: 70px;
+.logoBlock {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-bottom: 5px;
 }
+
+.logoBlock img {
+  height: 70px;
+  margin-right: 10px;
+}
+
+.slogan {
+  text-align: center;
+  color: #333;
+  white-space: nowrap;
+}
+
+.address {
+  flex: 1 1 200px;
+  text-align: center;
+  color: #444;
+  margin-bottom: 5px;
+}
+
 .icons {
   display: flex;
-  flex-direction: column;  
-  align-items: flex-start;  
+  flex-direction: column;
+  align-items: flex-start;
   list-style: none;
   padding: 0;
   margin: 0;
+  flex-shrink: 0;
+  margin-left: auto;
 }
 
-.icons li {
-  display: flex;  
+.icons li,
+.icons a {
+  position: relative;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 0.5rem; 
+  color: inherit;
+  text-decoration: none;
+  margin-bottom: 0.5rem;
+  padding: 0;
   cursor: pointer;
+  transition: color 0.3s ease;
+  user-select: none;
+  font-size: 1rem;
+  line-height: 1.2;
+  height: 30px;
+  box-sizing: border-box;
 }
 
 .icons img {
   height: 24px;
-  margin-right: 0.5rem;  
+  margin-right: 0.5rem;
+  flex-shrink: 0;
+  display: block;
+}
+
+.icons span {
+  display: inline-block;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.icons li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background-color: black;
+  border-radius: 1px;
+  transition: width 0.3s ease;
+}
+
+.icons li:hover::before {
+  width: 100%;
+}
+
+.icons a::before {
+  content: none !important;
+}
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 1000;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 0.9;
+  pointer-events: auto;
+}
+
+@media (max-width: 990px) {
+  .slogan {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .address {
+    display: none;
+  }
+
+  .logoBlock img {
+    height: 50px;
+    margin-right: 5px;
+  }
+
+  .icons li,
+  .icons a {
+    margin-bottom: 0.3rem;
+  }
+
+  .icons img {
+    height: 20px;
+    margin-right: 5px;
+  }
+
+  .headerSimple {
+    justify-content: space-between;
+  }
 }

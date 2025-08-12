@@ -1,6 +1,5 @@
-/* нормальные маргины написать.вфавкы. */
 .header {
-margin-left:65 ;
-margin-right:65 ;
-}
 
+  margin-left: clamp(0px, 2vw, 65px);
+  margin-right: clamp(0px, 2vw, 65px);
+}

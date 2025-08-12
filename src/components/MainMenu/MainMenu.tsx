@@ -15,11 +15,11 @@ import { CatalogDropdown } from "../CatalogDropdown/CatalogDropdown";
 import { catalogItems } from "@/data/dataCatalogItem";
 import { brandItems } from "@/data/dataCatalogBrand";
 
-import styles from "./MainMenu.module.css";  
+import styles from "./MainMenu.module.css";
 
 export default function MainMenu() {
   return (
-    <NavigationMenu className={styles.navigationMenu}>
+    <NavigationMenu   className={styles.navigationMenu}>
       <NavigationMenuList>
         <CatalogDropdown title="Каталог" items={catalogItems} />
 

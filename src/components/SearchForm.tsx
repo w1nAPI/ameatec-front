@@ -5,15 +5,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormDescription,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
+import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 
 const formSchema = z.object({
@@ -28,38 +20,52 @@ export default function SearchForm() {
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log("Поиск по запросу:", values.query);
-    // Здесь можно добавить логику поиска
   }
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "8px",
+          width: "50%",
+        }}
+      >
         <FormField
           control={form.control}
           name="query"
           render={({ field }) => (
-            <FormItem>
-              <FormLabel>Поиск</FormLabel>
+            <FormItem style={{ flexGrow: 1 }}>
               <FormControl>
                 <Input
-                  placeholder="Введите запрос для поиска"
                   {...field}
+                  placeholder="Введите запрос для поиска"
+                  style={{ width: "100%" }}
                   className="rounded-lg"
                 />
               </FormControl>
-              <FormDescription>Поиск по каталогу товаров</FormDescription>
-              <FormMessage />
             </FormItem>
           )}
         />
-        <Button
+
+        <button
           type="submit"
-          variant="default"
-          size="lg"
-          className="fd"
+          style={{
+            background: "none",
+            border: "none",
+            padding: 0,
+            cursor: "pointer",
+          }}
+          aria-label="Поиск"
         >
-          Найти
-        </Button>
+          <img
+            src="/search-alt.png"
+            alt="Поиск"
+            style={{ width: 35, height: 35, display: "block" }}
+          />
+        </button>
       </form>
     </Form>
   );
