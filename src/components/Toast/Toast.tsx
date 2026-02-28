@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import styles from "./Toast.module.css";
-import { ToastProps } from '@/types/Toast';
-
+import { ToastProps } from "@/components/CatalogDropdown/types/Toast";
 
 export default function Toast({
   message,

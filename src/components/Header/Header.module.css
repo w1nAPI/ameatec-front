@@ -1,5 +1,12 @@
 .header {
+  padding-left: 5.5vw;
+  padding-right: 5.5vw;
+}
 
-  margin-left: clamp(0px, 2vw, 65px);
-  margin-right: clamp(0px, 2vw, 65px);
+@media (max-width: 1125px) {
+  .header {
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+
 }

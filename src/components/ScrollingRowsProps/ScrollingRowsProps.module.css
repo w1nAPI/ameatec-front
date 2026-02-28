@@ -1,0 +1,80 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5vw;
+  overflow: hidden;
+}
+
+.row {
+  overflow: hidden;
+  width: 100%;
+}
+
+.inner {
+  display: flex;
+  gap: 10%;
+  padding-top: 3%;
+}
+
+.inner > * {
+  flex: 0 0 calc(10% - 8px);
+}
+
+.imageWrapper {
+  position: relative;
+  aspect-ratio: 1 / 1;
+}
+
+.brandImage {
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 1;
+}
+@keyframes scrollLeftPause {
+  0% {
+    transform: translateX(0);
+  }
+  40% {
+    transform: translateX(-50%);
+  }
+  55% {
+    transform: translateX(-50%);
+  }
+  95% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.rightToLeft .inner {
+  animation: scrollLeftPause 90s ease-in-out infinite;
+}
+
+@keyframes scrollRightPause {
+  0% {
+    transform: translateX(-50%);
+  }
+  40% {
+    transform: translateX(0);
+  }
+  55% {
+    transform: translateX(0);
+  }
+  95% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.leftToRight .inner {
+  animation: scrollRightPause 90s ease-in-out infinite;
+}
+@media (max-width: 768px) {
+  .inner > * {
+    flex: 0 0 calc(30% - 8px);
+  }
+}

@@ -1,0 +1,77 @@
+.wrapper {
+  font-weight: bold;
+  color: white;
+}
+
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 2vw;
+}
+
+.section.reverse {
+  flex-direction: row-reverse;
+}
+.section.reverse .text {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding-left: 5.5vw;
+  padding-right: 5.5vw;
+}
+
+.text h2 {
+  font-size: 2.5rem;
+  padding-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.text p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.image {
+  width: 50vw;
+}
+
+@media (max-width: 990px) {
+  .section,
+  .section.reverse {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .text,
+  .image {
+    width: 100%; 
+    flex: none;
+    min-height: 250px; 
+  }
+
+  .text {
+    justify-content: center;
+    text-align: start;
+  }
+
+  .image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .text h2 {
+    font-size: 20px;
+  }
+
+  .text p {
+    font-size: 14px;
+  }
+}

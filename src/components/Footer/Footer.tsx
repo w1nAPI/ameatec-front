@@ -1,202 +1,119 @@
-export default function Footer() {
-  const sectionTitleStyle = {
-    fontSize: "18px",
-    fontWeight: "700",
-    color: "#2c3e50",
-    marginBottom: "8px",
-    position: "relative" as const,
-    paddingBottom: "6px",
-  };
+import Link from "next/link";
+import styles from "./Footer.module.css";
+import { CategoryType } from "@/app/api/category/enum/category-type.enum";
+import { CategoryApi } from "@/app/api/category/categoryApi";
+import CopyLink from "./CopyLink";
 
-  const underlineStyle = {
-    content: '""',
-    position: "absolute" as const,
-    bottom: 0,
-    left: 0,
-    width: "40px",
-    height: "3px",
-    backgroundColor: "#3498db",
-    borderRadius: "2px",
-  };
+type CategoryItem = {
+  id: number;
+  name: string;
+  type?: string;
+};
+
+export const revalidate = 86400;
+
+export default async function Footer() {
+  let categories: CategoryItem[] = [];
+
+  try {
+    categories = await CategoryApi.getAll();
+  } catch (e) {
+    console.error("Не удалось загрузить категории", e);
+    categories = [];
+  }
 
   return (
     <>
-      <footer
-        style={{
-          backgroundColor: "#f1f1f1",
-          padding: "30px 10px",
-          color: "#333",
-          fontSize: "14px",
-        }}
-      >
-        <div
-          style={{
-            maxWidth: 1200,
-            margin: "0 auto",
-            padding: "0 20px",
-          }}
-        >
-          <div style={{ textAlign: "center", marginBottom: 30 }}>
-            <img src="/logo-footer.png" alt="Ameatec" style={{ height: 70 }} />
+      <footer className={styles.footer}>
+        <div className={styles.footerContainer}>
+          <div className={styles.logoWrapper}>
+            <Link href="/">
+              <img
+                src="/logo-footer.png"
+                alt="Ameatec"
+                className={styles.logo}
+              />
+            </Link>
           </div>
 
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              flexWrap: "wrap",
-              gap: "40px",
-              textAlign: "left",
-            }}
-          >
-            <div style={{ flex: "1 1 220px", minWidth: 220 }}>
-              <h3 style={sectionTitleStyle}>
+          <div className={styles.columns}>
+            <div className={styles.column}>
+              <h3 className={styles.sectionTitle}>
                 О продукции
-                <span style={underlineStyle} />
+                <span className={styles.underline} />
               </h3>
-              <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                <li>
-                  <a href="#" style={{ color: "#333", textDecoration: "none" }}>
-                    Термоголовки
-                  </a>
-                </li>
-                <li>
-                  <a href="#" style={{ color: "#333", textDecoration: "none" }}>
-                    Оборудование и запчасти для этикетировки
-                  </a>
-                </li>
-                <li>
-                  <a href="#" style={{ color: "#333", textDecoration: "none" }}>
-                    Оборудование и запчасти для пищевых производств
-                  </a>
-                </li>
-                <li>
-                  <a href="#" style={{ color: "#333", textDecoration: "none" }}>
-                    Риббоны
-                  </a>
-                </li>
-                <li>
-                  <a href="#" style={{ color: "#333", textDecoration: "none" }}>
-                    Чернила
-                  </a>
-                </li>
-                <li>
-                  <a href="#" style={{ color: "#333", textDecoration: "none" }}>
-                    Лотки и контейнеры
-                  </a>
-                </li>
-                <li>
-                  <a href="#" style={{ color: "#333", textDecoration: "none" }}>
-                    Пленка
-                  </a>
-                </li>
-                <li>
-                  <a href="#" style={{ color: "#333", textDecoration: "none" }}>
-                    Крышки из алюминиевой фольги
-                  </a>
-                </li>
-                <li>
-                  <a href="#" style={{ color: "#333", textDecoration: "none" }}>
-                    Этикетки
-                  </a>
-                </li>
+              <ul className={styles.list}>
+                {categories.map((item) => {
+                  const href =
+                    item.type === CategoryType.CONTENT
+                      ? `/content/${item.id}`
+                      : `/products/${item.name.toLowerCase().replace(/\s+/g, "-")}`;
+                  return (
+                    <li key={item.id} className={styles.listItem}>
+                      <Link href={href}>{item.name}</Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
-            {/* О компании */}
-            <div style={{ flex: "1 1 220px", minWidth: 220 }}>
-              <h3 style={sectionTitleStyle}>
+            <div className={styles.column}>
+              <h3 className={styles.sectionTitle}>
                 О компании
-                <span style={underlineStyle} />
+                <span className={styles.underline} />
               </h3>
-              <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                <li>
-                  <a href="#" style={{ color: "#333", textDecoration: "none" }}>
-                    О компании
-                  </a>
+              <ul className={styles.list}>
+                <li className={styles.listItem}>
+                  <Link href="/about">О компании</Link>
                 </li>
-                <li>
-                  <a href="#" style={{ color: "#333", textDecoration: "none" }}>
-                    Заказать
-                  </a>
+                <li className={styles.listItem}>
+                  <Link href="/catalog/">Каталог</Link>
                 </li>
-                <li>
-                  <a href="#" style={{ color: "#333", textDecoration: "none" }}>
-                    Партнеры
-                  </a>
+                <li className={styles.listItem}>
+                  <Link href="/certificate">Сертификаты</Link>
                 </li>
-                <li>
-                  <a href="#" style={{ color: "#333", textDecoration: "none" }}>
-                    Новости
-                  </a>
+                <li className={styles.listItem}>
+                  <Link href="/blog">Блог</Link>
                 </li>
-                <li>
-                  <a href="#" style={{ color: "#333", textDecoration: "none" }}>
-                    Карьера
-                  </a>
+                <li className={styles.listItem}>
+                  <Link href="/admin/login">Панель администратора</Link>
                 </li>
               </ul>
             </div>
-
-            {/* Контакты */}
-            <div style={{ flex: "1 1 220px", minWidth: 220 }}>
-              <h3 style={sectionTitleStyle}>
+            <div className={styles.column}>
+              <h3 className={styles.sectionTitle}>
                 Контакты
-                <span style={underlineStyle} />
+                <span className={styles.underline} />
               </h3>
-              <address style={{ fontStyle: "normal", lineHeight: 1.5 }}>
+              <address className={styles.address}>
                 ООО «АМИТЕК», Московская обл., г. Щелково, ул. Центральная, д.
                 17
                 <br />
-                Телефон:{" "}
-                <a
-                  href="tel:+74959731909"
-                  style={{ color: "#333", textDecoration: "none" }}
-                >
+                Телефон:
+                <CopyLink text="+7 (495) 973 19 09" className={styles.copyLink}>
                   +7 (495) 973 19 09
-                </a>
+                </CopyLink>
                 <br />
-                Моб.:{" "}
-                <a
-                  href="tel:+79154674002"
-                  style={{ color: "#333", textDecoration: "none" }}
-                >
+                Моб:
+                <CopyLink text="+7 (915) 467 40 02" className={styles.copyLink}>
                   +7 (915) 467 40 02
-                </a>
+                </CopyLink>
                 <br />
-                Эл.почта.:{" "}
-                <a
-                  href="mailto:amitec-m@yandex.ru"
-                  style={{ color: "#333", textDecoration: "none" }}
-                >
+                Эл.почта:
+                <CopyLink text="amitec-m@yandex.ru" className={styles.copyLink}>
                   amitec-m@yandex.ru
-                </a>
+                </CopyLink>
                 <br />
-                <a
-                  href="#"
-                  style={{ color: "#3498db", textDecoration: "underline" }}
-                >
-                  Карта сайта
-                </a>
+                <Link href="/sitemap">Карта сайта</Link>
               </address>
             </div>
           </div>
         </div>
-      </footer>{" "}
-      <div
-        style={{
-          padding: "10px 65px",
-          backgroundColor: "black",
-          color: "white",
-          display: "flex",
-          alignItems: "centre",
-          justifyContent: "space-between",
-        }}
-      >
-        <p style={{}}>
-          © 2017–2025 Ameatec. Копирование материалов с сайта карается законом.
-        </p>
-        <p style={{}}>Разработано с любовью к коду.</p>
+      </footer>
+
+      <div className={styles.footerBottom}>
+        <p>© 2017–{new Date().getFullYear()} Ameatec.</p>
+        <p>Разработано: w1napi@icloud.ru</p>
       </div>
     </>
   );

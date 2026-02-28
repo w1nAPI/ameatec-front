@@ -1,0 +1,1 @@
+export type AdminRole = "HOLDER" | "MODERATOR" | "ADMIN" | string;

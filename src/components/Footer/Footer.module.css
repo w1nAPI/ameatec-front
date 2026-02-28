@@ -1,0 +1,159 @@
+.footer {
+  background-color: #f1f1f1;
+  padding: clamp(0px, 2vw, 65px);
+  font-size: 14px;
+}
+
+.footerContainer {
+  padding: 0.5rem;
+  max-width: 2000px;
+  margin: 0 auto;
+}
+
+.logoWrapper {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo {
+  height: 70px;
+}
+
+.columns {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  text-align: left;
+}
+
+.column {
+  flex: 1 1 220px;
+  min-width: 220px;
+}
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 8px;
+  position: relative;
+  padding-bottom: 6px;
+}
+
+.underline {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background-color: #3498db;
+  border-radius: 2px;
+}
+
+.listItem a {
+  color: #333;
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.listItem a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #3498db;
+  border-radius: 1px;
+  transition: width 0.3s ease;
+}
+
+.listItem a:hover::after {
+  width: 100%;
+}
+
+.listItem a:hover {
+  color: #3498db;
+}
+
+.address {
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.siteMap {
+  color: #3498db;
+  text-decoration: underline;
+}
+
+.footerBottom {
+  padding: 10px clamp(1rem, 5vw, 65px);
+  background-color: black;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.copyLink {
+  position: relative;
+  cursor: pointer;
+  color: #333;
+  transition: color 0.3s ease;
+  padding-bottom: 2px;
+}
+
+.copyLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #3498db;
+  border-radius: 1px;
+  transition: width 0.3s ease;
+}
+
+.copyLink:hover::after {
+  width: 100%;
+}
+
+.copyLink:hover {
+  color: #3498db;
+}
+.siteMap {
+  position: relative;
+  color: #3498db;
+  text-decoration: none;
+  cursor: pointer;
+  padding-bottom: 2px;
+  transition: color 0.3s ease;
+}
+
+.siteMap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #3498db;
+  border-radius: 1px;
+  transition: width 0.3s ease;
+}
+
+.siteMap:hover::after {
+  width: 100%;
+}
+
+.siteMap:hover {
+  color: #2c3e50;
+}

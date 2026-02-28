@@ -2,15 +2,14 @@
 
 import * as React from "react";
 import {
-  NavigationMenuContent,
   NavigationMenuItem,
-  NavigationMenuLink,
   NavigationMenuTrigger,
+  NavigationMenuContent,
+  NavigationMenuLink,
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
- 
 import styles from "./CatalogDropdown.module.css";
-import { CatalogDropdownProps } from '@/types/сatalogDropdownProps';
+import { CatalogDropdownProps } from "@/components/CatalogDropdown/types/CatalogDropdownProps.type";
 
 export function CatalogDropdown({ title, items }: CatalogDropdownProps) {
   return (

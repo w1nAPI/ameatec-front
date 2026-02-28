@@ -1,0 +1,150 @@
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+
+  color: white;
+  padding-left: 14vw;
+  padding-right: 8vw;
+  padding-top: 4vw;
+  font-weight: bold;
+}
+
+.content {
+  display: flex;
+  width: 100%;
+  gap: 1.5%;
+}
+
+.left {
+  flex: 1;
+}
+
+.left h1 {
+  font-size: 50px;
+}
+
+.right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.right p {
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  position: relative;
+  padding-left: 21px;
+}
+
+.right p::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background-color: #2689c7;
+  border-radius: 2px;
+}
+
+.cards {
+  padding-top: 2vw;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1vw;
+  margin-top: 1.3vw;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0.5vw;
+  border-radius: 20px;
+
+  background: rgba(0, 0, 0, 0.25);
+  border: 2px solid #2689c7;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  background: rgba(38, 137, 199, 0.15);
+  border-color: #4fb4ff;
+  box-shadow: 0 10px 30px rgba(38, 137, 199, 0.35);
+}
+
+.card h1 {
+  align-items: center;
+  font-size: 20px;
+  font-weight: bold;
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+.card:hover .icon {
+  transform: scale(1.1);
+}
+.card span {
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.9;
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+@media (max-width: 1125px) {
+  .content {
+    flex-direction: column;
+    gap: 30px;
+  }
+  .left h1 {
+    font-size: 25px;
+  }
+  .right p {
+    font-size: 14px;
+  }
+  .banner {
+    padding-left: 5.5vw;
+    padding-right: 5.5vw;
+  }
+  .card h1 {
+    font-size: 14px;
+  }
+  .icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1vw; 
+    justify-content: flex-start; 
+    padding-left: 5.5vw;
+    padding-right: 5.5vw;
+  }
+
+  .card {
+    flex: 1 1 300px;  
+    margin-bottom: 1vw; 
+  }
+}

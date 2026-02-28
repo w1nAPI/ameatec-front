@@ -1,5 +1,6 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
-@import "tw-animate-css";
+@import "tw-animate-css"; 
 
 @theme inline {
   --radius: 1rem;
@@ -8,13 +9,27 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 }
+ 
+[data-state="closed"] {
+  border-radius: var(--radius-sm);
+}
+ 
+html,
+body {
+  font-family: "Montserrat", sans-serif;
+} 
 
-[data-state="open"] {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background-color: white;
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-[data-state="closed"]{
-  border-radius: var(--radius-sm);
+.fade-in-up {
+  animation: fadeInUp 0.5s ease forwards;
 }

@@ -1,0 +1,37 @@
+.container {
+  display: flex;
+  gap: 1rem;  
+  margin-top: 1rem;
+}
+
+.button {
+  z-index: 1000;
+  pointer-events: auto;
+  padding: 0.6rem 1.2rem;
+
+  font-weight: bold;
+  font-size: 1rem;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: #fff;
+  border: none;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.message {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #333;
+}
